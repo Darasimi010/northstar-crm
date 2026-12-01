@@ -24,17 +24,19 @@ Northstar CRM provides an end-to-end client-side product experience spanning a p
 
 ## Overview
 
-Northstar CRM is designed to demonstrate a modern, cohesive real-estate sales workflow in the browser without requiring backend infrastructure. All interactions—from lead creation and Kanban stage transitions to CSV exports and profile updates—execute locally with immediate UI feedback and browser-level persistence.
+Northstar CRM is designed to demonstrate a modern, cohesive real-estate sales workflow in the browser without requiring backend infrastructure. All interactions, from lead creation and Kanban stage transitions to CSV exports and profile updates, execute locally with immediate UI feedback and browser-level persistence.
 
 ---
 
 ## Key Capabilities
 
 ### Public Experience & Onboarding
+
 - **Marketing Site:** Responsive landing page featuring product positioning, interactive feature previews, workflow breakdowns, and direct authentication entry points.
 - **Simulated Authentication:** Sign-in and sign-up flows with client-side validation, prefilled demo credentials, one-click demo access, and explicit prototype disclosure.
 
 ### CRM Workspace
+
 - **Global Workspace Shell:** Persistent sidebar navigation, global lead search (matching across name, company, and email), notification center, and modal workflows for creating leads and tasks.
 - **Overview Dashboard:** Executive KPI cards (open pipeline value, active leads, closed revenue, win rate), revenue trend visualization, stage distribution, team performance, recent activity, and upcoming tasks.
 - **Leads Directory:** Full-text search, filtering by pipeline stage and assigned agent, sorting (recent activity, deal value, name), multi-select bulk stage updates, record creation/deletion, and client-side CSV export (`northstar-leads.csv`).
@@ -47,15 +49,15 @@ Northstar CRM is designed to demonstrate a modern, cohesive real-estate sales wo
 
 ## Technology Stack
 
-| Layer | Technology | Version | Purpose |
-| :--- | :--- | :--- | :--- |
-| **Framework** | React | `^18.3.1` | Component architecture and UI state |
-| **Language** | TypeScript | `~5.6.2` | Strict static typing (`strict`, `noUncheckedIndexedAccess`) |
-| **Build Tool** | Vite | `^6.0.0` | Fast HMR dev server and production bundling |
-| **UI Library** | Ant Design (`antd`) | `^5.22.0` | Design system components, forms, modals, and theme tokens |
-| **Icons** | `@ant-design/icons` | `^5.5.0` | Standard workspace iconography |
-| **Visualization** | Recharts | `^3.7.0` | Responsive area, bar, line, and pie charts |
-| **Date Utilities** | Day.js | `^1.11.13` | Date formatting and picker integration |
+| Layer              | Technology          | Version    | Purpose                                                     |
+| :----------------- | :------------------ | :--------- | :---------------------------------------------------------- |
+| **Framework**      | React               | `^18.3.1`  | Component architecture and UI state                         |
+| **Language**       | TypeScript          | `~5.6.2`   | Strict static typing (`strict`, `noUncheckedIndexedAccess`) |
+| **Build Tool**     | Vite                | `^6.0.0`   | Fast HMR dev server and production bundling                 |
+| **UI Library**     | Ant Design (`antd`) | `^5.22.0`  | Design system components, forms, modals, and theme tokens   |
+| **Icons**          | `@ant-design/icons` | `^5.5.0`   | Standard workspace iconography                              |
+| **Visualization**  | Recharts            | `^3.7.0`   | Responsive area, bar, line, and pie charts                  |
+| **Date Utilities** | Day.js              | `^1.11.13` | Date formatting and picker integration                      |
 
 ---
 
@@ -78,11 +80,11 @@ npm run dev
 
 ### Available Scripts
 
-| Command | Description |
-| :--- | :--- |
-| `npm run dev` | Starts the Vite development server on port `3000` and opens the browser. |
-| `npm run build` | Runs TypeScript type-checking (`tsc -b`) followed by the Vite production build (`vite build`). |
-| `npm run preview` | Serves the production `dist/` bundle locally for verification. |
+| Command           | Description                                                                                    |
+| :---------------- | :--------------------------------------------------------------------------------------------- |
+| `npm run dev`     | Starts the Vite development server on port `3000` and opens the browser.                       |
+| `npm run build`   | Runs TypeScript type-checking (`tsc -b`) followed by the Vite production build (`vite build`). |
+| `npm run preview` | Serves the production `dist/` bundle locally for verification.                                 |
 
 ---
 
@@ -124,12 +126,12 @@ Seed data is defined in `src/data/data.ts` and includes 25 sample real-estate le
 
 Mutations to leads, tasks, profile details, and session state are persisted automatically in the browser's `localStorage`:
 
-| Key | Purpose |
-| :--- | :--- |
-| `northstar-demo-session` | Tracks active demo session state |
-| `northstar-demo-leads` | Persists lead records and stage updates |
-| `northstar-demo-tasks` | Persists follow-up tasks and completion status |
-| `northstar-demo-profile` | Persists active user profile metadata |
+| Key                      | Purpose                                        |
+| :----------------------- | :--------------------------------------------- |
+| `northstar-demo-session` | Tracks active demo session state               |
+| `northstar-demo-leads`   | Persists lead records and stage updates        |
+| `northstar-demo-tasks`   | Persists follow-up tasks and completion status |
+| `northstar-demo-profile` | Persists active user profile metadata          |
 
 To reset the workspace to its initial seed state, clear site data / `localStorage` in your browser developer tools.
 
