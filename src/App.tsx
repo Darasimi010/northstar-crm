@@ -1797,7 +1797,9 @@ function LeadsView({
                       variant="borderless"
                       value={lead.status}
                       onChange={(value) => onUpdateStatus(lead.id, value)}
-                      className="table-status-select"
+                      className={`table-status-select ${statusMeta[lead.status].tone}`}
+                      popupClassName="table-status-dropdown"
+                      popupMatchSelectWidth={false}
                       options={statusOrder.map((v) => ({
                         value: v,
                         label: <StatusPill status={v} />,
