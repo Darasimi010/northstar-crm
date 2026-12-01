@@ -1,40 +1,145 @@
-# Northstar CRM — frontend product demo
+# Northstar CRM
 
-Northstar is a redesigned real-estate CRM concept built with React, TypeScript, Vite, Ant Design, and Recharts. It includes a public marketing site, mock authentication, and a multi-view CRM workspace.
+> **Frontend Product Demo** — A real-estate Customer Relationship Management (CRM) web application built with React, TypeScript, Vite, Ant Design, and Recharts.
 
-## Run locally
+Northstar CRM provides an end-to-end client-side product experience spanning a public marketing site, simulated authentication, and a six-module CRM workspace for managing leads, opportunity pipelines, follow-up tasks, and revenue analytics.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Key Capabilities](#key-capabilities)
+- [Technology Stack](#technology-stack)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Available Scripts](#available-scripts)
+- [Demo Access](#demo-access)
+- [Project Structure](#project-structure)
+- [Data Model & Persistence](#data-model--persistence)
+- [Scope & Limitations](#scope--limitations)
+
+---
+
+## Overview
+
+Northstar CRM is designed to demonstrate a modern, cohesive real-estate sales workflow in the browser without requiring backend infrastructure. All interactions—from lead creation and Kanban stage transitions to CSV exports and profile updates—execute locally with immediate UI feedback and browser-level persistence.
+
+---
+
+## Key Capabilities
+
+### Public Experience & Onboarding
+- **Marketing Site:** Responsive landing page featuring product positioning, interactive feature previews, workflow breakdowns, and direct authentication entry points.
+- **Simulated Authentication:** Sign-in and sign-up flows with client-side validation, prefilled demo credentials, one-click demo access, and explicit prototype disclosure.
+
+### CRM Workspace
+- **Global Workspace Shell:** Persistent sidebar navigation, global lead search (matching across name, company, and email), notification center, and modal workflows for creating leads and tasks.
+- **Overview Dashboard:** Executive KPI cards (open pipeline value, active leads, closed revenue, win rate), revenue trend visualization, stage distribution, team performance, recent activity, and upcoming tasks.
+- **Leads Directory:** Full-text search, filtering by pipeline stage and assigned agent, sorting (recent activity, deal value, name), multi-select bulk stage updates, record creation/deletion, and client-side CSV export (`northstar-leads.csv`).
+- **Pipeline Board:** Interactive drag-and-drop Kanban board across active stages (`New`, `Contacted`, `Qualified`, `Proposal`, `Won`), owner filtering, and real-time stage/deal-size summaries.
+- **Task Management:** Follow-up task tracking with completion progress indicator, status filtering, creation, completion toggling, and deletion.
+- **Reports & Insights:** Multi-chart analytics covering revenue trends, lead acquisition sources, stage distribution, and opportunity value by team member.
+- **Workspace Settings:** Editable local user profile (`name`, `email`, `company`) and illustrative workspace preferences (currency, week start day, notification toggles, table density).
+
+---
+
+## Technology Stack
+
+| Layer | Technology | Version | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Framework** | React | `^18.3.1` | Component architecture and UI state |
+| **Language** | TypeScript | `~5.6.2` | Strict static typing (`strict`, `noUncheckedIndexedAccess`) |
+| **Build Tool** | Vite | `^6.0.0` | Fast HMR dev server and production bundling |
+| **UI Library** | Ant Design (`antd`) | `^5.22.0` | Design system components, forms, modals, and theme tokens |
+| **Icons** | `@ant-design/icons` | `^5.5.0` | Standard workspace iconography |
+| **Visualization** | Recharts | `^3.7.0` | Responsive area, bar, line, and pie charts |
+| **Date Utilities** | Day.js | `^1.11.13` | Date formatting and picker integration |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** (v18 or later recommended)
+- **npm** (included with Node.js)
+
+### Installation
 
 ```bash
+# 1. Install dependencies
 npm install
+
+# 2. Start the development server (runs on http://localhost:3000)
 npm run dev
 ```
 
-Create a production build with `npm run build`, then preview it with `npm run preview`.
+### Available Scripts
 
-## Demo access
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts the Vite development server on port `3000` and opens the browser. |
+| `npm run build` | Runs TypeScript type-checking (`tsc -b`) followed by the Vite production build (`vite build`). |
+| `npm run preview` | Serves the production `dist/` bundle locally for verification. |
 
-The sign-in form is intentionally simulated. It is prefilled with:
+---
 
-- Email: `demo@northstar.app`
-- Password: `northstar`
+## Demo Access
 
-You can also use **Continue with demo account**, or sign up with any details. No backend, real account, or password service is involved.
+The authentication screen is simulated for demonstration purposes and comes prefilled with default credentials:
 
-## Product areas
+- **Email:** `demo@northstar.app`
+- **Password:** `northstar`
 
-- **Marketing site:** responsive landing page, product positioning, feature previews, workflow explanation, and demo CTA.
-- **Authentication:** mock sign-in and sign-up with clear demo disclosure.
-- **Overview:** pipeline, active lead, closed revenue, and win-rate metrics; revenue trend, pipeline distribution, recent activity, team performance, and upcoming tasks.
-- **Leads:** searchable and filterable directory, sortable records, multi-select bulk stage updates, CSV export, create, update, and delete.
-- **Pipeline:** drag-and-drop opportunities across stages, quick stage actions, and lost-opportunity summary.
-- **Tasks:** create, complete, filter, and delete follow-up tasks.
-- **Reports:** revenue trend, lead source breakdown, stage distribution, and team opportunity value.
-- **Settings:** editable local profile and illustrative workspace preferences.
+You may also sign in with any password of at least four characters, use the **Continue with demo account** action, or create a temporary local profile via the sign-up tab.
 
-## Demo data and persistence
+---
 
-Sample leads and tasks are provided locally. Changes to leads, tasks, and profile details are persisted in `localStorage` in the current browser. Use the browser's site-data controls to reset the demo. Historical chart data is illustrative and is not connected to a live data source.
+## Project Structure
 
-## Frontend-only limitations
+```text
+zenith-lead-dashboard/
+├── public/
+│   └── northstar.svg          # Brand favicon and vector mark
+├── src/
+│   ├── data/
+│   │   └── data.ts            # Seed dataset (25 leads, 5 tasks, 4 agents, revenue trend)
+│   ├── App.css                # Application, marketing, and responsive layout styles
+│   ├── App.tsx                # Marketing site, auth flow, workspace shell, and CRM views
+│   ├── main.tsx               # React entry point and Ant Design ConfigProvider theme
+│   └── vite-env.d.ts          # Vite client type declarations
+├── index.html                 # Document shell and Google Fonts (DM Sans, Manrope)
+├── package.json               # Project manifest and dependencies
+├── tsconfig.json              # Strict TypeScript compiler configuration
+└── vite.config.ts             # Vite server and plugin configuration
+```
 
-Authentication is not secure authentication. There is no server, database, email delivery, role-based permission enforcement, or real-time collaboration. Exported CSV files are generated in the browser. The demo is designed to communicate the product experience and interaction model, not to be deployed as a production CRM without backend services and security controls.
+---
+
+## Data Model & Persistence
+
+Seed data is defined in `src/data/data.ts` and includes 25 sample real-estate leads across six stages (`New`, `Contacted`, `Qualified`, `Proposal`, `Won`, `Lost`), five initial follow-up tasks, four sales agents, and a six-month historical revenue series.
+
+Mutations to leads, tasks, profile details, and session state are persisted automatically in the browser's `localStorage`:
+
+| Key | Purpose |
+| :--- | :--- |
+| `northstar-demo-session` | Tracks active demo session state |
+| `northstar-demo-leads` | Persists lead records and stage updates |
+| `northstar-demo-tasks` | Persists follow-up tasks and completion status |
+| `northstar-demo-profile` | Persists active user profile metadata |
+
+To reset the workspace to its initial seed state, clear site data / `localStorage` in your browser developer tools.
+
+---
+
+## Scope & Limitations
+
+This repository is a **frontend-only product demonstration** and is not intended for production deployment without backend integration:
+
+- **No Backend or Database:** All records reside in memory and `localStorage`; there is no server-side persistence or multi-user synchronization.
+- **Simulated Authentication:** Login and sign-up flows do not enforce real security, token validation, or role-based access control (RBAC).
+- **Illustrative Analytics & Preferences:** Historical revenue trend series (`revenueTrend`) and workspace preference controls (currency, week start, notification checkboxes, compact tables) are illustrative and do not alter live backend behavior.
+- **Client-Side Exports:** CSV exports are generated directly in the browser from the currently filtered lead list.
