@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { ConfigProvider } from "antd";
 import App from "./App";
+import "antd/dist/reset.css";
 import "./App.css";
 
 const rootEl = document.getElementById("root");
@@ -12,26 +13,20 @@ ReactDOM.createRoot(rootEl).render(
     <ConfigProvider
       theme={{
         token: {
-          fontFamily:
-            "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-          colorPrimary: "#1B3A5C",
-          colorSuccess: "#389E6E",
-          colorWarning: "#D4A843",
-          colorError: "#CF4A4A",
-          colorInfo: "#4A90D9",
+          fontFamily: "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+          colorPrimary: "#527e61",
+          colorSuccess: "#527e61",
+          colorWarning: "#b99b63",
+          colorError: "#b77876",
+          colorInfo: "#7188b1",
           borderRadius: 8,
+          controlHeight: 40,
+          fontSize: 12,
         },
         components: {
-          Table: {
-            headerBg: "#F0F4F8",
-            headerColor: "#1B3A5C",
-            rowHoverBg: "#F7FAFD",
-            headerSortActiveBg: "#E3EBF3",
-            headerSortHoverBg: "#DDE6F0",
-          },
-          Button: {
-            primaryShadow: "0 2px 8px rgba(27, 58, 92, 0.25)",
-          },
+          Button: { primaryShadow: "none", defaultShadow: "none" },
+          Table: { headerBg: "#fafbf9", headerColor: "#78867b", rowHoverBg: "#f8faf6" },
+          Modal: { borderRadiusLG: 16 },
         },
       }}
     >
